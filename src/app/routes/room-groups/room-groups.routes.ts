@@ -1,9 +1,9 @@
 import { Routes } from '@angular/router';
-import { RoomGroups } from './room-groups';
+import { RoomGroupsPage } from './room-groups-page';
 
 export const routes: Routes = [
     {
         path: '',
-        component: RoomGroups,
+        component: RoomGroupsPage,
     },
 ];

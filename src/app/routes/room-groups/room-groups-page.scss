@@ -20,7 +20,7 @@
 
             .secondary-text {
                 margin: 4px 0 0;
-                color: var(--mat-sys-on-suface-variant);
+                color: var(--mat-sys-on-surface-variant);
             }
         }
     }
@@ -38,6 +38,15 @@
                 gap: 16px;
                 padding: 16px 0;
             }
+        }
+
+        .loading-state {
+            display: flex;
+            min-height: 220px;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: var(--mat-sys-on-surface-variant);
         }
     }
 }

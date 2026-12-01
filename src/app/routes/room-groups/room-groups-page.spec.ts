@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { RoomGroups } from './room-groups';
+import { RoomGroupsPage } from './room-groups-page';
 
 describe('RoomGroups', () => {
-    let component: RoomGroups;
-    let fixture: ComponentFixture<RoomGroups>;
+    let component: RoomGroupsPage;
+    let fixture: ComponentFixture<RoomGroupsPage>;
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            imports: [RoomGroups],
+            imports: [RoomGroupsPage],
             providers: [provideRouter([])],
         }).compileComponents();
 
-        fixture = TestBed.createComponent(RoomGroups);
+        fixture = TestBed.createComponent(RoomGroupsPage);
         component = fixture.componentInstance;
         fixture.autoDetectChanges();
         await fixture.whenStable();

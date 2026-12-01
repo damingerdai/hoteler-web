@@ -1,0 +1,12 @@
+.table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-gutter: stable;
+
+    .room-groups-table {
+        width: 100%;
+        background: transparent;
+    }
+}

@@ -6,19 +6,27 @@
             <p class="mat-body-medium secondary-text">管理酒店房间分组信息</p>
         </div>
         <div class="action-section">
-            <button mat-flat-button color="primary">
+            <button mat-flat-button color="primary" [disabled]="loading()">
                 <mat-icon>add</mat-icon>创建房间分组
             </button>
         </div>
     </header>
     <mat-card class="room-group-table" appearance="outline">
+        @if(loading()) {
         <mat-progress-bar mode="indeterminate" color="primary" />
+        }
         <mat-card-content class="room-group-table-card-content">
+            @if (loading()) {
+            <div class="loading-state">
+                <mat-icon>workspace</mat-icon>
+                <span>正在加载房间分组信息</span>
+            </div>
+            } @else if(roomGroups().length === 0) {
             <app-empty-state
                 icon="layers"
                 title="暂无房间数据"
                 description="当前酒店还没有录入房间分组信息，您可以立即创建一个新房间分组"
-            />
+            />} @else { <app-room-group-table [roomGroups]="roomGroups()" /> }
         </mat-card-content>
     </mat-card>
 </div>
