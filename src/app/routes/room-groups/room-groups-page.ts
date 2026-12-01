@@ -1,5 +1,5 @@
 import { httpResource } from '@angular/common/http';
-import { Component, computed, effect, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
@@ -15,6 +15,8 @@ import { RoomGroupWithCountRows } from 'src/app/core/models/room-groups';
 import { Breadcrumb } from 'src/app/shared/components';
 import { EmptyState } from 'src/app/shared/components/empty-state';
 import { RoomGroupTable } from './room-group-table';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { CreateRoomGroupDialog } from './dialog/create-room-group-dialog';
 
 @Component({
     imports: [
@@ -27,6 +29,7 @@ import { RoomGroupTable } from './room-group-table';
         MatProgressBarModule,
         MatProgressSpinnerModule,
         MatSelectModule,
+        MatDialogModule,
         ReactiveFormsModule,
 
         Breadcrumb,
@@ -51,9 +54,20 @@ export class RoomGroupsPage {
         () => this.roomGroupsResponse()?.data ?? []
     );
 
+    readonly addRoomGroupDialog = inject(MatDialog);
+
     constructor() {
         effect(() => {
             console.log('room-groups', this.roomGroups());
+        });
+    }
+
+    openAddRoomGroupDialog(): void {
+        const dialogRef = this.addRoomGroupDialog.open(CreateRoomGroupDialog);
+        dialogRef.afterClosed().subscribe((result) => {
+            if (result) {
+                this.roomGroupsResource.reload();
+            }
         });
     }
 }

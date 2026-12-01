@@ -24,3 +24,10 @@ export interface RoomGroupWithCountRow extends RoomGroupRow {
 }
 
 export type RoomGroupWithCountRows = RoomGroupWithCountRow[];
+
+export interface CreateRoomGroupItem {
+    type: RoomGroupType;
+    code: string;
+    name: string;
+    sortOrder: number;
+}

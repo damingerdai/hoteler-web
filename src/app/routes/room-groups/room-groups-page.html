@@ -6,7 +6,12 @@
             <p class="mat-body-medium secondary-text">管理酒店房间分组信息</p>
         </div>
         <div class="action-section">
-            <button mat-flat-button color="primary" [disabled]="loading()">
+            <button
+                mat-flat-button
+                color="primary"
+                [disabled]="loading()"
+                (click)="openAddRoomGroupDialog()"
+            >
                 <mat-icon>add</mat-icon>创建房间分组
             </button>
         </div>
