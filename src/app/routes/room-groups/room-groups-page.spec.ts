@@ -1,3 +1,8 @@
+import { provideHttpClient } from '@angular/common/http';
+import {
+    HttpTestingController,
+    provideHttpClientTesting,
+} from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RoomGroupsPage } from './room-groups-page';
@@ -5,17 +10,36 @@ import { RoomGroupsPage } from './room-groups-page';
 describe('RoomGroups', () => {
     let component: RoomGroupsPage;
     let fixture: ComponentFixture<RoomGroupsPage>;
+    let httpTesting: HttpTestingController;
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
             imports: [RoomGroupsPage],
-            providers: [provideRouter([])],
+            providers: [
+                provideRouter([]),
+                provideHttpClient(),
+                provideHttpClientTesting(),
+            ],
         }).compileComponents();
 
         fixture = TestBed.createComponent(RoomGroupsPage);
         component = fixture.componentInstance;
-        fixture.autoDetectChanges();
+        httpTesting = TestBed.inject(HttpTestingController);
+
+        // The first change detection run reads the httpResource, which
+        // triggers the request that must be flushed before asserting.
+        fixture.detectChanges();
+        httpTesting.expectOne('api/v1/room-groups?page=1').flush({
+            status: 200,
+            data: [],
+        });
+
         await fixture.whenStable();
+        fixture.detectChanges();
+    });
+
+    afterEach(() => {
+        httpTesting.verify();
     });
 
     it('should create', () => {
