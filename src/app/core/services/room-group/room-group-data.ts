@@ -8,7 +8,7 @@ import { DataResponse } from '../../models';
 export class RoomGroupData {
     private api = inject(HttpClient);
 
-    public crate(
+    public create(
         roomGroup: CreateRoomGroupItem
     ): Observable<DataResponse<string>> {
         return this.api.post<DataResponse<string>>(

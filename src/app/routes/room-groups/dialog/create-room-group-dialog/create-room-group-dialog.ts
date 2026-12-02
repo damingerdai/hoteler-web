@@ -92,7 +92,7 @@ export class CreateRoomGroupDialog {
         event.preventDefault();
         submit(this.createRoomGroupForm, async () => {
             const payload = this.normalizedPayload();
-            const res = await firstValueFrom(this.roomGroupApi.crate(payload));
+            const res = await firstValueFrom(this.roomGroupApi.create(payload));
             if (res.status === 200) {
                 this.toast.info('创建房间分组成功');
                 this.dialogRef.close(res.data);
