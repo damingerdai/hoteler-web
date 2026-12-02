@@ -10,3 +10,11 @@
         background: transparent;
     }
 }
+
+.id-badge {
+    font-family: 'Roboto Mono', monospace;
+    background: var(--mat-sys-surface-variant);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+}

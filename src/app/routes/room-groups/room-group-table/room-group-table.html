@@ -2,7 +2,9 @@
     <table mat-table [dataSource]="roomGroups()" class="room-groups-table">
         <ng-container matColumnDef="no">
             <th mat-header-cell *matHeaderCellDef>ID</th>
-            <td mat-cell *matCellDef="let rg">{{ rg.id }}</td>
+            <td mat-cell *matCellDef="let rg">
+                <span class="id-badge">{{ rg.id.toString().slice(-6) }}</span>
+            </td>
         </ng-container>
         <ng-container matColumnDef="code">
             <th mat-header-cell *matHeaderCellDef>编号</th>
@@ -11,6 +13,31 @@
         <ng-container matColumnDef="name">
             <th mat-header-cell *matHeaderCellDef>名字</th>
             <td mat-cell *matCellDef="let rg">{{ rg.name }}</td>
+        </ng-container>
+        <ng-container matColumnDef="type">
+            <th mat-header-cell *matHeaderCellDef>类型</th>
+            <td mat-cell *matCellDef="let rg">
+                @if(rg.type === 'FLOOR') {
+                <app-tag color="primary" class="w-14">楼层</app-tag>
+                } @else if (rg.type === 'ZONE') {
+                <app-tag color="secondary" class="w-14">区域</app-tag>
+                }
+            </td>
+        </ng-container>
+        <ng-container matColumnDef="sortOrder">
+            <th mat-header-cell *matHeaderCellDef>排序号</th>
+            <td mat-cell *matCellDef="let rg">{{ rg.sortOrder}}</td>
+        </ng-container>
+        <ng-container matColumnDef="action">
+            <th mat-header-cell *matHeaderCellDef>操作</th>
+            <td mat-cell *matCellDef="let rg">
+                <button mat-icon-button color="primary" matTooltip="编辑">
+                    <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button color="warn" matTooltip="删除">
+                    <mat-icon>delete_outline</mat-icon>
+                </button>
+            </td>
         </ng-container>
 
         <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>

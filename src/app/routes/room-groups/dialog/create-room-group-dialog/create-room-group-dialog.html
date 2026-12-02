@@ -5,7 +5,7 @@
             <mat-label>类型</mat-label>
             <mat-select [formField]="createRoomGroupForm.type">
                 <mat-option value="FLOOR">楼层</mat-option>
-                <mat-option value="ZOONE">区域</mat-option>
+                <mat-option value="ZONE">区域</mat-option>
             </mat-select>
             @if(createRoomGroupForm.type().touched() &&
             createRoomGroupForm.type().invalid()) {
