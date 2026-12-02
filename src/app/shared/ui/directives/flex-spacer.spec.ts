@@ -1,35 +1,34 @@
 import { Component } from '@angular/core';
-import { TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { DirectivesModule } from './directives-module';
+import { describe, it, expect, beforeEach } from 'vitest';
+import { FlexSpacer } from './flex-spacer';
 
 @Component({
+    imports: [FlexSpacer],
     template: `
         <nav style="display: flex">
             <div flexSpacer></div>
         </nav>
     `,
-    standalone: false,
 })
 export class FlexSpacerDirectiveTestComponent {}
 
 describe('FlexSpacer', () => {
-    beforeEach(waitForAsync(() => {
-        TestBed.configureTestingModule({
-            imports: [DirectivesModule],
-            declarations: [FlexSpacerDirectiveTestComponent],
+    let fixture: ComponentFixture<FlexSpacerDirectiveTestComponent>;
+
+    beforeEach(async () => {
+        await TestBed.configureTestingModule({
+            imports: [FlexSpacerDirectiveTestComponent],
+            // declarations: [FlexSpacerDirectiveTestComponent],
             // schemas:      [ CUSTOM_ELEMENTS_SCHEMA ]
         }).compileComponents();
-    }));
-    it('div flex-grow style should be 1', () => {
-        const fixture = TestBed.createComponent(
-            FlexSpacerDirectiveTestComponent
-        );
+        fixture = TestBed.createComponent(FlexSpacerDirectiveTestComponent);
         fixture.detectChanges(); // initial binding
+    });
+    it('div flex-grow style should be 1', () => {
         const div = fixture.debugElement.query(By.css('div'))!
             .nativeElement as HTMLDivElement;
-        const flexGrow = div.style.flexGrow;
-        fixture.detectChanges();
-        expect(flexGrow).to.equal('1');
+        expect(div.style.flexGrow).toBe('1');
     });
 });
