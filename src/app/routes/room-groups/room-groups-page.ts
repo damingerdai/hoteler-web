@@ -1,5 +1,6 @@
+import { PageEvent } from '@angular/material/paginator';
 import { httpResource } from '@angular/common/http';
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
@@ -10,8 +11,8 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
-import { DataResponse } from 'src/app/core/models';
-import { RoomGroupWithCountRows } from 'src/app/core/models/room-groups';
+import { ListPageResponse } from 'src/app/core/models';
+import { RoomGroupWithCountRow } from 'src/app/core/models/room-groups';
 import { Breadcrumb } from 'src/app/shared/components';
 import { EmptyState } from 'src/app/shared/components/empty-state';
 import { RoomGroupTable } from './room-group-table';
@@ -42,10 +43,15 @@ import { CreateRoomGroupDialog } from './dialog/create-room-group-dialog';
     templateUrl: './room-groups-page.html',
 })
 export class RoomGroupsPage {
-    private page = signal<number>(1);
+    protected page = signal(1);
+    protected pageSize = signal(10);
+    protected total = computed(() => this.roomGroupsResponse()?.count ?? 0);
     private roomGroupsResource = httpResource<
-        DataResponse<RoomGroupWithCountRows>
-    >(() => `api/v1/room-groups?page=${this.page()}`);
+        ListPageResponse<RoomGroupWithCountRow>
+    >(
+        () =>
+            `api/v1/room-groups?page=${this.page()}&pageSize=${this.pageSize()}`
+    );
     protected loading = computed(() => this.roomGroupsResource.isLoading());
     protected roomGroupsResponse = computed(() =>
         this.roomGroupsResource.value()
@@ -56,10 +62,9 @@ export class RoomGroupsPage {
 
     readonly addRoomGroupDialog = inject(MatDialog);
 
-    constructor() {
-        effect(() => {
-            console.log('room-groups', this.roomGroups());
-        });
+    onPageChanged(event: PageEvent): void {
+        this.page.set(event.pageIndex + 1);
+        this.pageSize.set(event.pageSize);
     }
 
     reloadRoomGroups(): void {

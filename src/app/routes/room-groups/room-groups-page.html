@@ -26,7 +26,7 @@
                 <mat-icon>workspace</mat-icon>
                 <span>正在加载房间分组信息</span>
             </div>
-            } @else if(roomGroups().length === 0) {
+            } @else if(total() === 0 && page() === 1) {
             <app-empty-state
                 icon="layers"
                 title="暂无房间数据"
@@ -34,6 +34,10 @@
             />} @else {
             <app-room-group-table
                 [roomGroups]="roomGroups()"
+                [total]="total()"
+                [pageIndex]="page() - 1"
+                [pageSize]="pageSize()"
+                (pageChanged)="onPageChanged($event)"
                 (updated)="reloadRoomGroups()"
             />
             }

@@ -1,3 +1,4 @@
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { UpdateRoomGroupDialog } from '../dialog/update-room-group-dialog';
 import { Component, inject, input, output } from '@angular/core';
@@ -13,6 +14,7 @@ import { Tag } from 'src/app/shared/components';
 
 @Component({
     imports: [
+        MatPaginatorModule,
         MatDialogModule,
         MatTableModule,
         MatButtonModule,
@@ -26,6 +28,10 @@ import { Tag } from 'src/app/shared/components';
 })
 export class RoomGroupTable {
     private readonly dialog = inject(MatDialog);
+    readonly total = input(0);
+    readonly pageIndex = input(0);
+    readonly pageSize = input(10);
+    readonly pageChanged = output<PageEvent>();
     readonly updated = output<void>();
 
     protected displayedColumns = [
@@ -34,6 +40,7 @@ export class RoomGroupTable {
         'name',
         'type',
         'sortOrder',
+        'active',
         'action',
     ];
     protected roomGroups = input.required<RoomGroupWithCountRows>();

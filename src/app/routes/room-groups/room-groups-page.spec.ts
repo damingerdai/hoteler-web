@@ -29,9 +29,10 @@ describe('RoomGroups', () => {
         // The first change detection run reads the httpResource, which
         // triggers the request that must be flushed before asserting.
         fixture.detectChanges();
-        httpTesting.expectOne('api/v1/room-groups?page=1').flush({
+        httpTesting.expectOne('api/v1/room-groups?page=1&pageSize=10').flush({
             status: 200,
             data: [],
+            count: 0,
         });
 
         await fixture.whenStable();
@@ -40,6 +41,19 @@ describe('RoomGroups', () => {
 
     afterEach(() => {
         httpTesting.verify();
+    });
+
+    it('should request the selected page and page size', async () => {
+        component.onPageChanged({ pageIndex: 2, pageSize: 20, length: 100 });
+        fixture.detectChanges();
+        httpTesting
+            .expectOne('api/v1/room-groups?page=3&pageSize=20')
+            .flush({ status: 200, data: [], count: 100 });
+        await fixture.whenStable();
+        fixture.detectChanges();
+        expect(
+            fixture.nativeElement.querySelector('mat-paginator')
+        ).toBeTruthy();
     });
 
     it('should create', () => {
