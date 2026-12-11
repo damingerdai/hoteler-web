@@ -1,0 +1,86 @@
+<h2 mat-dialog-title>修改房间分组</h2>
+<form (submit)="onSubmit($event)">
+    <mat-dialog-content class="mat-typography">
+        <mat-form-field appearance="outline" class="w-full mt-1">
+            <mat-label>类型</mat-label>
+            <mat-select [formField]="updateRoomGroupForm.type">
+                <mat-option value="FLOOR">楼层</mat-option>
+                <mat-option value="ZONE">区域</mat-option>
+            </mat-select>
+            @if(updateRoomGroupForm.type().touched() &&
+            updateRoomGroupForm.type().invalid()) {
+            <mat-error
+                >{{ updateRoomGroupForm.type().errors()[0]?.message}}</mat-error
+            >
+            }
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-full mt-1">
+            <mat-label>编码</mat-label
+            ><input
+                matInput
+                [formField]="updateRoomGroupForm.code"
+                type="text"
+            />
+            @if(updateRoomGroupForm.code().touched() &&
+            updateRoomGroupForm.code().invalid()) {
+            <mat-error
+                >{{ updateRoomGroupForm.code().errors()[0]?.message}}</mat-error
+            >
+            }
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-full mt-1">
+            <mat-label>名字</mat-label
+            ><input
+                matInput
+                [formField]="updateRoomGroupForm.name"
+                type="text"
+            />
+            @if(updateRoomGroupForm.name().touched() &&
+            updateRoomGroupForm.name().invalid()) {
+            <mat-error
+                >{{ updateRoomGroupForm.name().errors()[0]?.message}}</mat-error
+            >
+            }
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="w-full mt-1">
+            <mat-label>排序号</mat-label
+            ><input
+                matInput
+                [formField]="updateRoomGroupForm.sortOrder"
+                type="number"
+                step="1"
+            />
+            <mat-hint>最小为0，间隔为1（整数）</mat-hint>
+            @if(updateRoomGroupForm.sortOrder().touched() &&
+            updateRoomGroupForm.sortOrder().invalid()) {
+            <mat-error
+                >{{
+                updateRoomGroupForm.sortOrder().errors()[0]?.message}}</mat-error
+            >
+            }
+        </mat-form-field>
+        <mat-checkbox class="mt-2" [formField]="updateRoomGroupForm.active">
+            是否启用
+        </mat-checkbox>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+        <button
+            mat-button
+            type="button"
+            [disabled]="updateRoomGroupForm().submitting()"
+            (click)="onCancel()"
+        >
+            取消
+        </button>
+        <button
+            mat-flat-button
+            type="submit"
+            color="primary"
+            [disabled]="updateRoomGroupForm().invalid() || updateRoomGroupForm().submitting()"
+        >
+            @if (updateRoomGroupForm().submitting()) {
+            <mat-spinner diameter="18" />
+            保存中... } @else { 保存}
+        </button>
+    </mat-dialog-actions>
+</form>

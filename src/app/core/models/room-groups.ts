@@ -31,3 +31,10 @@ export interface CreateRoomGroupItem {
     name: string;
     sortOrder: number;
 }
+
+export interface UpdateRoomGroupItem {
+    groupId: string;
+    name: string;
+    sortOrder: number;
+    active: boolean;
+}

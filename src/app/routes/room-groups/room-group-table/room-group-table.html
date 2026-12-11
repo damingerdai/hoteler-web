@@ -31,10 +31,24 @@
         <ng-container matColumnDef="action">
             <th mat-header-cell *matHeaderCellDef>操作</th>
             <td mat-cell *matCellDef="let rg">
-                <button mat-icon-button color="primary" matTooltip="编辑">
+                <button
+                    matIconButton
+                    color="primary"
+                    matTooltip="编辑"
+                    aria-label="编辑房间分组"
+                    (click)="openUpdateRoomGroupDialog(rg)"
+                >
                     <mat-icon>edit</mat-icon>
                 </button>
-                <button mat-icon-button color="warn" matTooltip="删除">
+                <button
+                    matIconButton
+                    aria-label="active or disactive the room group"
+                >
+                    <mat-icon
+                        >{{ rg.active ? 'verified' : 'unpublished'}}</mat-icon
+                    >
+                </button>
+                <button matIconButton color="warn" matTooltip="删除">
                     <mat-icon>delete_outline</mat-icon>
                 </button>
             </td>

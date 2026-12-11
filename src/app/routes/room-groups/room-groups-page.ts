@@ -62,6 +62,10 @@ export class RoomGroupsPage {
         });
     }
 
+    reloadRoomGroups(): void {
+        this.roomGroupsResource.reload();
+    }
+
     openAddRoomGroupDialog(): void {
         const dialogRef = this.addRoomGroupDialog.open(CreateRoomGroupDialog);
         dialogRef.afterClosed().subscribe((result) => {

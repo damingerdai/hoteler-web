@@ -1,13 +1,19 @@
-import { Component, input } from '@angular/core';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { UpdateRoomGroupDialog } from '../dialog/update-room-group-dialog';
+import { Component, inject, input, output } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { RoomGroupWithCountRows } from 'src/app/core/models/room-groups';
+import {
+    RoomGroup,
+    RoomGroupWithCountRows,
+} from 'src/app/core/models/room-groups';
 import { Tag } from 'src/app/shared/components';
 
 @Component({
     imports: [
+        MatDialogModule,
         MatTableModule,
         MatButtonModule,
         MatTooltipModule,
@@ -19,6 +25,9 @@ import { Tag } from 'src/app/shared/components';
     templateUrl: './room-group-table.html',
 })
 export class RoomGroupTable {
+    private readonly dialog = inject(MatDialog);
+    readonly updated = output<void>();
+
     protected displayedColumns = [
         'no',
         'code',
@@ -28,4 +37,24 @@ export class RoomGroupTable {
         'action',
     ];
     protected roomGroups = input.required<RoomGroupWithCountRows>();
+
+    openUpdateRoomGroupDialog(group: RoomGroup): void {
+        this.dialog
+            .open(UpdateRoomGroupDialog, {
+                data: {
+                    groupId: group.id,
+                    type: group.type,
+                    code: group.code,
+                    name: group.name,
+                    sortOrder: group.sortOrder,
+                    active: group.active,
+                },
+            })
+            .afterClosed()
+            .subscribe((result) => {
+                if (result) {
+                    this.updated.emit();
+                }
+            });
+    }
 }
