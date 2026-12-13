@@ -1,3 +1,20 @@
+## [0.0.8](https://github.com/damingerdai/hoteler-web/compare/v0.0.7...v0.0.8) (2026-12-13)
+
+### Bug Fixes
+
+* fix typo in RoomGroupData.create method name ([76dcde7](https://github.com/damingerdai/hoteler-web/commit/76dcde7e05b6ebad6af8b6c27b246f71709eea49))
+
+### Features
+
+* add room group emtpy state info ([737d9ba](https://github.com/damingerdai/hoteler-web/commit/737d9ba36aa7ab39804572c01ee89bb994651207))
+* add room groups dialog work and create room group api endpoint ([a229afa](https://github.com/damingerdai/hoteler-web/commit/a229afa68cbf45dddea1975a8b17114e245c7edf))
+* add room groups layout ([3cc73ba](https://github.com/damingerdai/hoteler-web/commit/3cc73bae35f0848c220200901db0c82227fc5089))
+* add room groups table ([1782167](https://github.com/damingerdai/hoteler-web/commit/1782167afa2a961dcdb1121368b5247931df849c))
+* display romm group type and sort order column in room group table ([0ac2b6a](https://github.com/damingerdai/hoteler-web/commit/0ac2b6a3087fe19affbb5012bf66677ffb4221bd))
+* implement delete room group ([#1546](https://github.com/damingerdai/hoteler-web/issues/1546)) ([78da14d](https://github.com/damingerdai/hoteler-web/commit/78da14df3f8bc3e4c17acd49ae6034a12d2729d3))
+* **room-groups:** add pagination and active status display ([907e0d0](https://github.com/damingerdai/hoteler-web/commit/907e0d0e3b85dee5e3b813c0bf650c85c6e176db))
+* **room-groups:** implement room group editing dialog ([1c0a1e5](https://github.com/damingerdai/hoteler-web/commit/1c0a1e550e597892548fa2b96357739178a8c724))
+
 ## [0.0.7](https://github.com/damingerdai/hoteler-web/compare/v0.0.7-beta.2...v0.0.7) (2026-11-21)
 
 ### Bug Fixes
