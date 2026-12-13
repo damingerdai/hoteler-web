@@ -39,6 +39,7 @@
                 [pageSize]="pageSize()"
                 (pageChanged)="onPageChanged($event)"
                 (updated)="reloadRoomGroups()"
+                (deleted)="reloadRoomGroups()"
             />
             }
         </mat-card-content>

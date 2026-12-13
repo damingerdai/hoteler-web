@@ -6,11 +6,14 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { HotToastService } from '@ngxpert/hot-toast';
+import { filter, switchMap } from 'rxjs';
 import {
     RoomGroup,
     RoomGroupWithCountRows,
 } from 'src/app/core/models/room-groups';
-import { Tag } from 'src/app/shared/components';
+import { RoomGroupData } from 'src/app/core/services/room-group';
+import { Confirm, Tag } from 'src/app/shared/components';
 
 @Component({
     imports: [
@@ -28,11 +31,14 @@ import { Tag } from 'src/app/shared/components';
 })
 export class RoomGroupTable {
     private readonly dialog = inject(MatDialog);
+    private readonly roomGroupApi = inject(RoomGroupData);
+    private readonly toast = inject(HotToastService);
     readonly total = input(0);
     readonly pageIndex = input(0);
     readonly pageSize = input(10);
     readonly pageChanged = output<PageEvent>();
     readonly updated = output<void>();
+    readonly deleted = output<void>();
 
     protected displayedColumns = [
         'no',
@@ -62,6 +68,40 @@ export class RoomGroupTable {
                 if (result) {
                     this.updated.emit();
                 }
+            });
+    }
+
+    openDeleteRoomGroupDialog(group: RoomGroup): void {
+        this.dialog
+            .open(Confirm, {
+                width: '400px',
+                data: {
+                    title: '删除房间分组',
+                    description: `确定删除房间分组“${group.name}”吗？删除后该分组下的房间将解除关联。`,
+                },
+            })
+            .afterClosed()
+            .pipe(
+                filter((result) => result === true),
+                switchMap(() => this.roomGroupApi.delete(group.id))
+            )
+            .subscribe({
+                next: (res) => {
+                    if (res.status === 200) {
+                        this.toast.success('删除房间分组成功🚀', {
+                            duration: 500,
+                        });
+                        this.deleted.emit();
+                    } else {
+                        this.toast.error(
+                            '删除房间分组失败：' +
+                                (res.error?.message ?? '请稍后再试')
+                        );
+                    }
+                },
+                error: () => {
+                    this.toast.error('删除房间分组失败，请稍后再试');
+                },
             });
     }
 }
