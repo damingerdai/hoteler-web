@@ -49,7 +49,13 @@
                     <mat-icon>edit</mat-icon>
                 </button>
 
-                <button matIconButton color="warn" matTooltip="删除">
+                <button
+                    matIconButton
+                    color="warn"
+                    matTooltip="删除"
+                    aria-label="删除房间分组"
+                    (click)="openDeleteRoomGroupDialog(rg)"
+                >
                     <mat-icon>delete_outline</mat-icon>
                 </button>
             </td>

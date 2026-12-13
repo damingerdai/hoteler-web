@@ -5,7 +5,7 @@ import {
     UpdateRoomGroupItem,
 } from '../../models/room-groups';
 import { Observable } from 'rxjs';
-import { DataResponse } from '../../models';
+import { DataResponse, IResponse } from '../../models';
 
 @Service()
 export class RoomGroupData {
@@ -28,5 +28,9 @@ export class RoomGroupData {
             'api/v1/room-groups',
             roomGroup
         );
+    }
+
+    public delete(groupId: string): Observable<IResponse> {
+        return this.api.delete<IResponse>(`api/v1/room-groups/${groupId}`);
     }
 }
