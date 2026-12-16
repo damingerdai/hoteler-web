@@ -16,7 +16,6 @@ import { RoomData } from 'src/app/core/services/room';
 import { IRoom, Rooms } from 'src/app/core/models';
 import { of } from 'rxjs';
 import { OrderData } from 'src/app/core/services/order';
-import { CurrencyPipe } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
 import { MatCardModule } from '@angular/material/card';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -30,6 +29,7 @@ import {
 import { Breadcrumb, Confirm } from 'src/app/shared/components';
 import { EmptyState } from 'src/app/shared/components/empty-state';
 import { RoomCard } from './room-card/room-card';
+import { RoomTable } from './room-table/room-table';
 
 @Component({
     selector: 'app-menu',
@@ -46,10 +46,11 @@ import { RoomCard } from './room-card/room-card';
         MatProgressBarModule,
         MatSelectModule,
         ReactiveFormsModule,
-        CurrencyPipe,
+
         Breadcrumb,
         EmptyState,
         RoomCard,
+        RoomTable
     ],
 })
 export class Room implements OnInit {
@@ -61,13 +62,6 @@ export class Room implements OnInit {
 
     public layout = signal<'table' | 'card' | 'carousel'>('card');
 
-    public displayedColumns: string[] = [
-        'no',
-        'roomname',
-        'price',
-        'status',
-        'action',
-    ];
 
     public readonly rooms = signal<Rooms>([]);
 

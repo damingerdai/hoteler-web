@@ -119,7 +119,7 @@
                         <th mat-header-cell *matHeaderCellDef>操作</th>
                         <td mat-cell *matCellDef="let customer">
                             <button
-                                mat-icon-button
+                                matIconButton
                                 color="primary"
                                 matTooltip="编辑客户"
                                 (click)="updateCustomer(customer)"
@@ -127,7 +127,7 @@
                                 <mat-icon>edit</mat-icon>
                             </button>
                             <button
-                                mat-icon-button
+                                matIconButton
                                 color="warn"
                                 matTooltip="删除客户"
                                 (click)="deleteCustomer(customer.id)"
