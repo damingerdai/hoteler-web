@@ -12,7 +12,8 @@ describe('RoomTable', () => {
 
         fixture = TestBed.createComponent(RoomTable);
         component = fixture.componentInstance;
-        fixture.detectChanges();
+        fixture.componentRef.setInput('rooms', []);
+        await fixture.whenStable();
     });
 
     it('should create', () => {
