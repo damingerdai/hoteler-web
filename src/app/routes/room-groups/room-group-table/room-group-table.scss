@@ -11,6 +11,10 @@
     }
 }
 
+mat-paginator {
+    background: transparent;
+}
+
 .id-badge {
     font-family: 'Roboto Mono', monospace;
     background: var(--mat-sys-surface-variant);
