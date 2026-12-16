@@ -49,25 +49,6 @@
                 }
             }
 
-            .room-table {
-                width: 100%;
-                background: transparent;
-
-                th.mat-mdc-header-cell {
-                    color: var(--mat-sys-on-surface-variant);
-                    background-color: var(--mat-sys-surface-container-highest);
-                    font-weight: 600;
-                }
-
-                td.mat-mdc-cell {
-                    color: var(--mat-sys-on-surface);
-                }
-
-                tr.mat-mdc-row:hover {
-                    background-color: var(--mat-sys-surface-container-high);
-                }
-            }
-
             .room-grid {
                 display: grid;
                 grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -93,55 +74,7 @@
     }
 }
 
-.room-name-cell {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-weight: 500;
 
-    mat-icon {
-        color: var(--mat-sys-primary);
-    }
-}
-
-.id-badge {
-    padding: 2px 6px;
-    border-radius: 4px;
-    background: var(--mat-sys-surface-variant);
-    color: var(--mat-sys-on-surface-variant);
-    font-family: 'Roboto Mono', monospace;
-    font-size: 12px;
-}
-
-.price-cell {
-    color: var(--mat-sys-primary);
-    font-weight: 600;
-}
-
-.price-unit {
-    margin-left: 4px;
-    color: var(--mat-sys-on-surface-variant);
-    font-size: 12px;
-}
-
-.status-chip {
-    display: inline-flex;
-    align-items: center;
-    padding: 2px 10px;
-    border-radius: 12px;
-    font-size: 12px;
-    font-weight: 500;
-
-    &.available {
-        background-color: var(--mat-sys-primary-container);
-        color: var(--mat-sys-on-primary-container);
-    }
-
-    &.occupied {
-        background-color: var(--mat-sys-secondary-container);
-        color: var(--mat-sys-on-secondary-container);
-    }
-}
 
 .loading-state {
     display: flex;

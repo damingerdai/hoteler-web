@@ -18,7 +18,7 @@ import { MatProgressSpinner } from '@angular/material/progress-spinner';
              button[mat-raised-button][loading],
              button[mat-stroked-button][loading],
              button[mat-flat-button][loading],
-             button[mat-icon-button][loading],
+             button[matIconButton][loading],
              button[mat-fab][loading],
              button[mat-mini-fab][loading]`,
 })

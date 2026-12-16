@@ -91,7 +91,7 @@
                         <th mat-header-cell *matHeaderCellDef>操作</th>
                         <td mat-cell *matCellDef="let user">
                             <button
-                                mat-icon-button
+                                matIconButton
                                 color="primary"
                                 matTooltip="编辑用户"
                                 (click)="openUpdateUserDialog(user)"
@@ -99,7 +99,7 @@
                                 <mat-icon>edit</mat-icon>
                             </button>
                             <button
-                                mat-icon-button
+                                matIconButton
                                 color="warn"
                                 matTooltip="删除用户"
                                 (click)="openDeleteUserDialog(user.id)"

@@ -1,0 +1,88 @@
+.table-responsive {
+    width: 100%;
+    min-width: 0; // 防止在 flex/grid 布局中被子表格撑破
+    overflow-x: auto;
+    scrollbar-gutter: stable;
+}
+
+.room-table {
+    width: 100%;
+    background: transparent;
+
+    th.mat-mdc-header-cell {
+        color: var(--mat-sys-on-surface-variant);
+        background-color: var(--mat-sys-surface-container-highest);
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    td.mat-mdc-cell {
+        color: var(--mat-sys-on-surface);
+    }
+
+    tr.mat-mdc-row {
+        transition: background-color 0.15s ease;
+
+        &:hover {
+            background-color: var(--mat-sys-surface-container-high);
+        }
+    }
+
+    .id-badge {
+        display: inline-block;
+        padding: 2px 6px;
+        border-radius: 4px;
+        background-color: var(--mat-sys-surface-variant);
+        color: var(--mat-sys-on-surface-variant);
+        font-family: var(--mat-sys-typescale-body-small-font, 'Roboto Mono', monospace);
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .room-name-cell {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 500;
+        white-space: nowrap;
+
+        mat-icon {
+            flex-shrink: 0;
+            color: var(--mat-sys-primary);
+        }
+    }
+
+    .status-chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 10px;
+        border-radius: 12px;
+        background-color: var(--mat-sys-surface-container);
+        color: var(--mat-sys-on-surface-variant);
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.4;
+        white-space: nowrap;
+
+        &--available {
+            background-color: var(--mat-sys-primary-container);
+            color: var(--mat-sys-on-primary-container);
+        }
+
+        &--occupied {
+            background-color: var(--mat-sys-secondary-container);
+            color: var(--mat-sys-on-secondary-container);
+        }
+    }
+
+    .price-cell {
+        color: var(--mat-sys-primary);
+        font-weight: 600;
+    }
+
+    .price-unit {
+        margin-left: 4px;
+        color: var(--mat-sys-on-surface-variant);
+        font-size: 12px;
+    }
+}

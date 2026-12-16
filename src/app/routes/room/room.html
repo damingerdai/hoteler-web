@@ -71,79 +71,12 @@
                 </button>
             </app-empty-state>
             } @else if (layout() === 'table') {
-            <div class="table-responsive">
-                <table mat-table [dataSource]="rooms()" class="room-table">
-                    <ng-container matColumnDef="no">
-                        <th mat-header-cell *matHeaderCellDef>房间号</th>
-                        <td mat-cell *matCellDef="let room">
-                            <span class="id-badge">{{ room.id }}</span>
-                        </td>
-                    </ng-container>
-                    <ng-container matColumnDef="roomname">
-                        <th mat-header-cell *matHeaderCellDef>房间名</th>
-                        <td mat-cell *matCellDef="let room">
-                            <div class="room-name-cell">
-                                <mat-icon>meeting_room</mat-icon>
-                                <span>{{ room.roomname }}</span>
-                            </div>
-                        </td>
-                    </ng-container>
-                    <ng-container matColumnDef="price">
-                        <th mat-header-cell *matHeaderCellDef>价格</th>
-                        <td mat-cell *matCellDef="let room">
-                            <span class="price-cell"
-                                >{{ room.price | currency }}</span
-                            >
-                            <span class="price-unit">/晚</span>
-                        </td>
-                    </ng-container>
-                    <ng-container matColumnDef="status">
-                        <th mat-header-cell *matHeaderCellDef>状态</th>
-                        <td mat-cell *matCellDef="let room">
-                            @if (room.status === 1) {
-                            <span class="status-chip available">空闲</span>
-                            } @else {
-                            <span class="status-chip occupied">占用</span>
-                            }
-                        </td>
-                    </ng-container>
-                    <ng-container matColumnDef="action">
-                        <th mat-header-cell *matHeaderCellDef>操作</th>
-                        <td mat-cell *matCellDef="let room">
-                            <button
-                                mat-icon-button
-                                color="primary"
-                                matTooltip="办理入住"
-                                [disabled]="room.status === 2"
-                                (click)="addOrderalog(room)"
-                            >
-                                <mat-icon>key</mat-icon>
-                            </button>
-                            <button
-                                mat-icon-button
-                                color="primary"
-                                matTooltip="编辑房间"
-                                (click)="updateRoom(room)"
-                            >
-                                <mat-icon>edit</mat-icon>
-                            </button>
-                            <button
-                                mat-icon-button
-                                color="warn"
-                                matTooltip="删除房间"
-                                (click)="deleteRoom(room.id)"
-                            >
-                                <mat-icon>delete_outline</mat-icon>
-                            </button>
-                        </td>
-                    </ng-container>
-                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-                    <tr
-                        mat-row
-                        *matRowDef="let row; columns: displayedColumns"
-                    ></tr>
-                </table>
-            </div>
+            <app-room-table
+                [rooms]="rooms()"
+                (checkIn)="addOrderalog($event)"
+                (updateRoom)="updateRoom($event)"
+                (deleteRoom)="deleteRoom($event)"
+            />
             } @else {
             <div class="room-grid">
                 @for (room of rooms(); track room.id; let i = $index) {
