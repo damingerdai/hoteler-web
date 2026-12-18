@@ -1,1 +1,4 @@
+dist
+coverage
+.angular
 src-tauri/target

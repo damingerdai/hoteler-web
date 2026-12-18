@@ -18,6 +18,8 @@
         "lint:ts": "ng lint",
         "lint:scss": "stylelint \"src/**/*.scss\"",
         "lint:scss:fix": "stylelint \"src/**/*.scss\" --fix",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
         "version": "conventional-changelog -p angular -i CHANGELOG.md -s && git add CHANGELOG.md",
         "version:patch": "npm version patch -m \"chore(release): v%s\"",
         "version:minor": "npm version minor -m \"chore(release): v%s\"",
