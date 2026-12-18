@@ -1,4 +1,6 @@
 dist
 coverage
 .angular
+.agents
+CHANGELOG.md
 src-tauri/target
