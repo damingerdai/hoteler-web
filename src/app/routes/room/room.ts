@@ -1,6 +1,6 @@
 import { filter, map, switchMap, tap } from 'rxjs/operators';
 
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, input, linkedSignal, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { HotToastService } from '@ngxpert/hot-toast';
 import { MatButtonModule } from '@angular/material/button';
@@ -30,6 +30,9 @@ import { Breadcrumb, Confirm } from 'src/app/shared/components';
 import { EmptyState } from 'src/app/shared/components/empty-state';
 import { RoomCard } from './room-card/room-card';
 import { RoomTable } from './room-table/room-table';
+import { Router } from '@angular/router';
+
+type RoomLayout = 'table' | 'card' | 'carousel';
 
 @Component({
     selector: 'app-menu',
@@ -54,13 +57,15 @@ import { RoomTable } from './room-table/room-table';
     ],
 })
 export class Room implements OnInit {
+    private router = inject(Router);
     private dialog = inject(MatDialog);
     private fb = inject(FormBuilder);
     private roomApi = inject(RoomData);
     private orderApi = inject(OrderData);
     private toast = inject(HotToastService);
 
-    public layout = signal<'table' | 'card' | 'carousel'>('card');
+    public layout = input<RoomLayout>('card');
+    public readonly activeLayout = linkedSignal<RoomLayout>(() => this.layout());
 
     public readonly rooms = signal<Rooms>([]);
 
@@ -235,12 +240,18 @@ export class Room implements OnInit {
             });
     }
 
-    public layoutChange(layout: string | MatButtonToggleChange) {
-        if (layout instanceof MatButtonToggleChange) {
-            this.layout.set(layout.value as 'table' | 'card' | 'carousel');
-        } else {
-            this.layout.set(layout as 'table' | 'card' | 'carousel');
-        }
+    public layoutChange(next: string | MatButtonToggleChange) {
+       const value = (
+            next instanceof MatButtonToggleChange ? next.value : next
+        ) as RoomLayout;
+
+        this.activeLayout.set(value ?? 'card');
+
+        this.router.navigate([], {
+            queryParams: { layout: value ?? 'card'},
+            queryParamsHandling: 'merge',
+            replaceUrl: true, // 不想把每次切视图塞进浏览器历史记录可加
+        });
     }
 
     private fetchAllRooms() {
