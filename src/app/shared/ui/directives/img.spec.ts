@@ -16,7 +16,7 @@ import { Img } from './img';
 class TestApp {}
 
 describe('Img', () => {
-    beforeEach(async() => {
+    beforeEach(async () => {
         await TestBed.configureTestingModule({
             imports: [TestApp],
             // declarations: [TestApp],

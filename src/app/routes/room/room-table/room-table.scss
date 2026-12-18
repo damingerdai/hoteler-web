@@ -34,7 +34,11 @@
         border-radius: 4px;
         background-color: var(--mat-sys-surface-variant);
         color: var(--mat-sys-on-surface-variant);
-        font-family: var(--mat-sys-typescale-body-small-font, 'Roboto Mono', monospace);
+        font-family: var(
+            --mat-sys-typescale-body-small-font,
+            'Roboto Mono',
+            monospace
+        );
         font-size: 12px;
         line-height: 1.4;
     }

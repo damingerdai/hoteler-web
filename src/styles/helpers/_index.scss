@@ -37,7 +37,9 @@ $utilities: functions.map-collect(
     $values: map.get($utility, values);
 
     // If the values are a list or string, convert it into a map
-    @if meta.type-of($values) == 'string' or meta.type-of(list.nth($values, 1)) !='list' {
+    @if meta.type-of($values) == 'string' or
+        meta.type-of(list.nth($values, 1)) != 'list'
+    {
         $values: list.zip($values, $values);
     }
 

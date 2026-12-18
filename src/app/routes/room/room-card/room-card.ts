@@ -43,10 +43,7 @@ export class RoomCard {
     }
 
     public get statusTagColor():
-        | 'primary'
-        | 'secondary'
-        | 'tertiary'
-        | 'error' {
+        'primary' | 'secondary' | 'tertiary' | 'error' {
         return this.room?.status === 1 ? 'primary' : 'secondary';
     }
 

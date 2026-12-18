@@ -37,11 +37,11 @@ $utilities: (
         values: variables.$borders,
     ),
     /* only border-width*/
-        'border-width': (
-            property: border-width,
-            class: border,
-            values: variables.$border-widths,
-        ),
+    'border-width': (
+        property: border-width,
+        class: border,
+        values: variables.$border-widths,
+    ),
     'border-top-width': (
         property: border-top-width,
         class: border-t,
@@ -73,11 +73,11 @@ $utilities: (
         values: variables.$border-widths,
     ),
     /* only border-style*/
-        'border-style': (
-            property: border-style,
-            class: border,
-            values: variables.$border-styles,
-        ),
+    'border-style': (
+        property: border-style,
+        class: border,
+        values: variables.$border-styles,
+    ),
     'border-top-style': (
         property: border-top-style,
         class: border-t,

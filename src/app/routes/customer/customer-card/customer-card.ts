@@ -55,10 +55,7 @@ export class CustomerCard {
     }
 
     public get genderTagColor():
-        | 'primary'
-        | 'secondary'
-        | 'tertiary'
-        | 'error' {
+        'primary' | 'secondary' | 'tertiary' | 'error' {
         if (this.customer?.gender === 'M') return 'primary';
         if (this.customer?.gender === 'F') return 'tertiary';
         return 'error';

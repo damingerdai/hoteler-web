@@ -12,7 +12,7 @@ import { IRoom, Rooms } from 'src/app/core/models';
         MatButtonModule,
         MatIconModule,
         MatTooltipModule,
-        CurrencyPipe
+        CurrencyPipe,
     ],
     selector: 'app-room-table',
     styleUrl: './room-table.scss',

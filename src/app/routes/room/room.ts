@@ -50,7 +50,7 @@ import { RoomTable } from './room-table/room-table';
         Breadcrumb,
         EmptyState,
         RoomCard,
-        RoomTable
+        RoomTable,
     ],
 })
 export class Room implements OnInit {
@@ -61,7 +61,6 @@ export class Room implements OnInit {
     private toast = inject(HotToastService);
 
     public layout = signal<'table' | 'card' | 'carousel'>('card');
-
 
     public readonly rooms = signal<Rooms>([]);
 
