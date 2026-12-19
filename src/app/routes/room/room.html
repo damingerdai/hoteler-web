@@ -71,14 +71,16 @@
                 </button>
             </app-empty-state>
             } @else if (layout() === 'table') {
-            <app-room-table
-                [rooms]="rooms()"
-                (checkIn)="addOrderalog($event)"
-                (updateRoom)="updateRoom($event)"
-                (deleteRoom)="deleteRoom($event)"
-            />
+            <div animate.enter="layout-view-enter">
+                <app-room-table
+                    [rooms]="rooms()"
+                    (checkIn)="addOrderalog($event)"
+                    (updateRoom)="updateRoom($event)"
+                    (deleteRoom)="deleteRoom($event)"
+                />
+            </div>
             } @else {
-            <div class="room-grid">
+            <div class="room-grid" animate.enter="layout-view-enter">
                 @for (room of rooms(); track room.id; let i = $index) {
                 <app-room-card
                     [room]="room"
