@@ -16,8 +16,8 @@ $mat-colors: (
     rose: mat.$rose-palette,
     white: white,
     black: black,
-    light: rgba(white, 0.87),
-    dark: rgba(black, 0.87),
+    light: rgb(white, 0.87),
+    dark: rgb(black, 0.87),
 );
 
 @mixin generate-colors($prefix, $property) {

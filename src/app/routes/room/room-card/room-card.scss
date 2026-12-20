@@ -21,7 +21,7 @@
 
     &:hover {
         transform: translateY(-4px);
-        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+        box-shadow: 0 8px 16px rgb(0, 0, 0, 0.08);
         background-color: var(--mat-sys-surface-container-lowest);
         border-color: var(--mat-sys-primary);
 
@@ -59,7 +59,7 @@
                 font-weight: 600;
                 margin: 0;
                 gap: 4px;
-                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+                box-shadow: 0 2px 4px rgb(0, 0, 0, 0.15);
                 backdrop-filter: blur(4px);
 
                 .status-icon {
