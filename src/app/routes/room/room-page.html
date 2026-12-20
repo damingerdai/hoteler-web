@@ -92,6 +92,15 @@
                 }
             </div>
             }
+            <mat-paginator
+                [length]="total()"
+                [pageIndex]="page() -1"
+                [pageSize]="pageSize()"
+                [pageSizeOptions]="[10, 20, 50]"
+                showFirstLastButtons
+                aria-label="房间分组分页"
+                (page)="pageChanged($event)"
+            />
         </mat-card-content>
     </mat-card>
 </div>

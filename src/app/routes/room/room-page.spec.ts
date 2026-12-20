@@ -2,16 +2,16 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { provideRouter } from '@angular/router';
-import { Room } from './room';
+import { RoomPage } from './room-page';
 import { provideHotToastConfig } from '@ngxpert/hot-toast';
 
 describe('Room', () => {
-    let component: Room;
-    let fixture: ComponentFixture<Room>;
+    let component: RoomPage;
+    let fixture: ComponentFixture<RoomPage>;
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            imports: [Room, HttpClientTestingModule],
+            imports: [RoomPage, HttpClientTestingModule],
             providers: [
                 provideRouter([]),
                 provideNoopAnimations(),
@@ -21,7 +21,7 @@ describe('Room', () => {
     });
 
     beforeEach(() => {
-        fixture = TestBed.createComponent(Room);
+        fixture = TestBed.createComponent(RoomPage);
         component = fixture.componentInstance;
         fixture.detectChanges();
     });

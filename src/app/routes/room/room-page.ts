@@ -1,6 +1,6 @@
-import { filter, map, switchMap, tap } from 'rxjs/operators';
+import { filter, map, switchMap } from 'rxjs/operators';
 
-import { Component, OnInit, inject, input, linkedSignal, signal } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { HotToastService } from '@ngxpert/hot-toast';
 import { MatButtonModule } from '@angular/material/button';
@@ -8,12 +8,13 @@ import {
     MatButtonToggleChange,
     MatButtonToggleModule,
 } from '@angular/material/button-toggle';
+import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { RoomData } from 'src/app/core/services/room';
-import { IRoom, Rooms } from 'src/app/core/models';
+import { IRoom, ListPageResponse } from 'src/app/core/models';
 import { of } from 'rxjs';
 import { OrderData } from 'src/app/core/services/order';
 import { MatTableModule } from '@angular/material/table';
@@ -31,13 +32,14 @@ import { EmptyState } from 'src/app/shared/components/empty-state';
 import { RoomCard } from './room-card/room-card';
 import { RoomTable } from './room-table/room-table';
 import { Router } from '@angular/router';
+import { httpResource } from '@angular/common/http';
 
 type RoomLayout = 'table' | 'card' | 'carousel';
 
 @Component({
-    selector: 'app-menu',
-    templateUrl: './room.html',
-    styleUrls: ['./room.scss'],
+    selector: 'app-room-page',
+    templateUrl: './room-page.html',
+    styleUrls: ['./room-page.scss'],
     imports: [
         MatMenuModule,
         MatButtonModule,
@@ -48,6 +50,7 @@ type RoomLayout = 'table' | 'card' | 'carousel';
         MatProgressSpinnerModule,
         MatProgressBarModule,
         MatSelectModule,
+        MatPaginatorModule,
         ReactiveFormsModule,
 
         Breadcrumb,
@@ -56,7 +59,7 @@ type RoomLayout = 'table' | 'card' | 'carousel';
         RoomTable,
     ],
 })
-export class Room implements OnInit {
+export class RoomPage {
     private router = inject(Router);
     private dialog = inject(MatDialog);
     private fb = inject(FormBuilder);
@@ -64,44 +67,58 @@ export class Room implements OnInit {
     private orderApi = inject(OrderData);
     private toast = inject(HotToastService);
 
-    public layout = input<RoomLayout>('card');
-    public readonly activeLayout = linkedSignal<RoomLayout>(() => this.layout());
+    protected page = signal(1);
+    protected pageSize = signal(10);
+    protected roomsResource = httpResource<
+        ListPageResponse<IRoom>
+    >(
+        () =>
+            `api/v1/rooms?page=${this.page()}&pageSize=${this.pageSize()}`
+    );
+    protected roomResponse = computed(() =>
+        this.roomsResource.value()
+    );
+    protected total = computed(() => this.roomResponse()?.count ?? 0);
+    protected isLoading = computed(() => this.roomsResource.isLoading());
+    protected readonly rooms = computed(() => this.roomResponse()?.data ?? []);
+    protected layout = input<RoomLayout>('card');
+    protected readonly activeLayout = linkedSignal<RoomLayout>(() => this.layout());
 
-    public readonly rooms = signal<Rooms>([]);
 
-    public roomForm: FormGroup;
 
-    public readonly isLoading = signal(true);
+    public roomForm: FormGroup;;
 
     constructor() {
         this.roomForm = this.fb.group({
             status: [0],
         });
 
-        this.roomForm
-            .get('status')
-            .valueChanges.pipe(
-                tap(() => this.isLoading.set(true)),
-                map((res) =>
-                    typeof res !== 'number' ? parseInt(res, 10) : res
-                ),
-                switchMap((s) =>
-                    s ? this.roomApi.list({ status: s }) : this.roomApi.list()
-                )
-            )
-            .subscribe({
-                next: (res) => {
-                    if (res.status === 200) {
-                        this.rooms.set(res.data);
-                    }
-                    this.isLoading.set(false);
-                },
-                error: () => this.isLoading.set(false),
-            });
+        // this.roomForm
+        //     .get('status')
+        //     .valueChanges.pipe(
+        //         // tap(() => this.isLoading.set(true)),
+        //         map((res) =>
+        //             typeof res !== 'number' ? parseInt(res, 10) : res
+        //         ),
+        //         switchMap((s) =>
+        //             s ? this.roomApi.list({ status: s }) : this.roomApi.list()
+        //         )
+        //     )
+        //     .subscribe({
+        //         next: (res) => {
+        //             if (res.status === 200) {
+        //                 this.rooms.set(res.data);
+        //             }
+        //             // this.isLoading.set(false);
+        //         },
+        //         // error: () => this.isLoading.set(false),
+        //     });
     }
 
-    ngOnInit(): void {
-        this.fetchAllRooms();
+    pageChanged(event: { pageIndex: number; pageSize: number }) {
+        this.page.set(event.pageIndex + 1);
+        this.pageSize.set(event.pageSize);
+        this.roomsResource.reload();
     }
 
     public createRoom() {
@@ -241,21 +258,21 @@ export class Room implements OnInit {
     }
 
     public layoutChange(next: string | MatButtonToggleChange) {
-       const value = (
+        const value = (
             next instanceof MatButtonToggleChange ? next.value : next
         ) as RoomLayout;
 
         this.activeLayout.set(value ?? 'card');
 
         this.router.navigate([], {
-            queryParams: { layout: value ?? 'card'},
+            queryParams: { layout: value ?? 'card' },
             queryParamsHandling: 'merge',
             replaceUrl: true, // 不想把每次切视图塞进浏览器历史记录可加
         });
     }
 
     private fetchAllRooms() {
-        this.isLoading.set(true);
+        // this.isLoading.set(true);
         const status = this.roomForm.get('status')?.value;
         of(status)
             .pipe(
@@ -267,13 +284,13 @@ export class Room implements OnInit {
                 )
             )
             .subscribe({
-                next: (res) => {
-                    if (res.status === 200) {
-                        this.rooms.set(res.data);
-                    }
-                    this.isLoading.set(false);
+                next: () => {
+                    // if (res.status === 200) {
+                    //     this.rooms.set(res.data);
+                    // }
+                    //this.isLoading.set(false);
                 },
-                error: () => this.isLoading.set(false),
+                // error: () => this.isLoading.set(false),
             });
     }
 }
