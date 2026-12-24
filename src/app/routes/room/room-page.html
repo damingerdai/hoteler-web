@@ -29,7 +29,7 @@
                     class="status-field"
                 >
                     <mat-label>房间状态</mat-label>
-                    <mat-select [formControl]="roomForm.controls.status">
+                    <mat-select [formField]="roomStatusForm">
                         <mat-option [value]="0">全部房间</mat-option>
                         <mat-option [value]="1">空闲房间</mat-option>
                         <mat-option [value]="2">占用房间</mat-option>

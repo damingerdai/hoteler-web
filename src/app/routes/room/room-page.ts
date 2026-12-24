@@ -1,6 +1,13 @@
 import { filter, map, switchMap } from 'rxjs/operators';
 
-import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
+import {
+    Component,
+    computed,
+    inject,
+    input,
+    linkedSignal,
+    signal,
+} from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { HotToastService } from '@ngxpert/hot-toast';
 import { MatButtonModule } from '@angular/material/button';
@@ -12,10 +19,8 @@ import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 
-import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { RoomData } from 'src/app/core/services/room';
 import { IRoom, ListPageResponse } from 'src/app/core/models';
-import { of } from 'rxjs';
 import { OrderData } from 'src/app/core/services/order';
 import { MatTableModule } from '@angular/material/table';
 import { MatCardModule } from '@angular/material/card';
@@ -33,6 +38,7 @@ import { RoomCard } from './room-card/room-card';
 import { RoomTable } from './room-table/room-table';
 import { Router } from '@angular/router';
 import { httpResource } from '@angular/common/http';
+import { form, FormField, validate } from '@angular/forms/signals';
 
 type RoomLayout = 'table' | 'card' | 'carousel';
 
@@ -51,7 +57,7 @@ type RoomLayout = 'table' | 'card' | 'carousel';
         MatProgressBarModule,
         MatSelectModule,
         MatPaginatorModule,
-        ReactiveFormsModule,
+        FormField,
 
         Breadcrumb,
         EmptyState,
@@ -62,63 +68,39 @@ type RoomLayout = 'table' | 'card' | 'carousel';
 export class RoomPage {
     private router = inject(Router);
     private dialog = inject(MatDialog);
-    private fb = inject(FormBuilder);
     private roomApi = inject(RoomData);
     private orderApi = inject(OrderData);
     private toast = inject(HotToastService);
 
-    protected page = signal(1);
+    protected roomStatusMode = signal<0 | 1 | 2>(0);
+    protected page = linkedSignal({
+        source: this.roomStatusMode,
+        computation: () => 1,
+    });
     protected pageSize = signal(10);
-    protected roomsResource = httpResource<
-        ListPageResponse<IRoom>
-    >(
-        () =>
-            `api/v1/rooms?page=${this.page()}&pageSize=${this.pageSize()}`
-    );
-    protected roomResponse = computed(() =>
-        this.roomsResource.value()
-    );
+    protected roomsResource = httpResource<ListPageResponse<IRoom>>(() => {
+        const status = this.roomStatusMode();
+        return `api/v1/rooms?page=${this.page()}&pageSize=${this.pageSize()}${status === 0 ? '' : `&status=${status}`}`;
+    });
+    protected roomResponse = computed(() => this.roomsResource.value());
     protected total = computed(() => this.roomResponse()?.count ?? 0);
     protected isLoading = computed(() => this.roomsResource.isLoading());
     protected readonly rooms = computed(() => this.roomResponse()?.data ?? []);
     protected layout = input<RoomLayout>('card');
-    protected readonly activeLayout = linkedSignal<RoomLayout>(() => this.layout());
-
-
-
-    public roomForm: FormGroup;;
-
-    constructor() {
-        this.roomForm = this.fb.group({
-            status: [0],
+    protected readonly activeLayout = linkedSignal<RoomLayout>(() =>
+        this.layout()
+    );
+    protected roomStatusForm = form(this.roomStatusMode, (path) => {
+        validate(path, ({ value }) => {
+            return value() === 0 || value() === 1 || value() === 2
+                ? undefined
+                : { kind: 'invalidStatus', message: '房间状态不正确' };
         });
-
-        // this.roomForm
-        //     .get('status')
-        //     .valueChanges.pipe(
-        //         // tap(() => this.isLoading.set(true)),
-        //         map((res) =>
-        //             typeof res !== 'number' ? parseInt(res, 10) : res
-        //         ),
-        //         switchMap((s) =>
-        //             s ? this.roomApi.list({ status: s }) : this.roomApi.list()
-        //         )
-        //     )
-        //     .subscribe({
-        //         next: (res) => {
-        //             if (res.status === 200) {
-        //                 this.rooms.set(res.data);
-        //             }
-        //             // this.isLoading.set(false);
-        //         },
-        //         // error: () => this.isLoading.set(false),
-        //     });
-    }
+    });
 
     pageChanged(event: { pageIndex: number; pageSize: number }) {
         this.page.set(event.pageIndex + 1);
         this.pageSize.set(event.pageSize);
-        this.roomsResource.reload();
     }
 
     public createRoom() {
@@ -132,19 +114,24 @@ export class RoomPage {
                 filter((res) => !!res),
                 switchMap((res) => this.roomApi.create(res))
             )
-            .subscribe(
-                () => {
-                    this.toast.success('创建房间成功🚀', {
+            .subscribe({
+                next: () => {
+                      this.toast.success('创建房间成功🚀', {
+                        duration: 500,
+                        position: 'top-right',
+                    });
+                    this.roomsResource.reload()
+                },
+                error: (err) => {
+                    console.error(err);
+                    this.toast.error('创建房间失败，请稍后再试', {
                         duration: 500,
                         position: 'top-right',
                     });
                 },
-                (err) => {
-                    console.error(err);
-                },
-                () => this.fetchAllRooms()
-            );
+            });
     }
+
 
     public updateRoom(room: IRoom) {
         const dialogRef = this.dialog.open(UpdateRoomDialog, {
@@ -163,26 +150,30 @@ export class RoomPage {
                 }),
                 switchMap((res) => this.roomApi.update(res))
             )
-            .subscribe(
-                (res) => {
+            .subscribe({
+                next: (res) => {
                     if (res.status === 200) {
                         this.toast.success('更新房间成功🚀', {
                             duration: 500,
                             position: 'top-right',
                         });
+                        this.roomsResource.reload();
                     } else {
-                        const message = res.error.message;
+                        const message = res.error?.message ?? '未知错误';
                         this.toast.error('更新房间失败🚀：' + message, {
                             duration: 500,
                             position: 'top-right',
                         });
                     }
                 },
-                (err) => {
+                error: (err) => {
                     console.error(err);
+                    this.toast.error('更新房间失败，请稍后再试', {
+                        duration: 500,
+                        position: 'top-right',
+                    });
                 },
-                () => this.fetchAllRooms()
-            );
+            })
     }
 
     public deleteRoom(id: string | number) {
@@ -209,7 +200,7 @@ export class RoomPage {
                         duration: 500,
                         position: 'top-right',
                     });
-                    this.fetchAllRooms();
+                    this.roomsResource.reload();
                 } else {
                     this.toast.error('删除房间失败:' + res.error.message, {
                         duration: 500,
@@ -250,7 +241,7 @@ export class RoomPage {
                         duration: 500,
                         position: 'top-right',
                     });
-                    this.fetchAllRooms();
+                    this.roomsResource.reload();
                 } else {
                     this.toast.error('入住失败，请稍后再试');
                 }
@@ -269,28 +260,5 @@ export class RoomPage {
             queryParamsHandling: 'merge',
             replaceUrl: true, // 不想把每次切视图塞进浏览器历史记录可加
         });
-    }
-
-    private fetchAllRooms() {
-        // this.isLoading.set(true);
-        const status = this.roomForm.get('status')?.value;
-        of(status)
-            .pipe(
-                map((res) =>
-                    typeof res !== 'number' ? parseInt(res, 10) : res
-                ),
-                switchMap((s) =>
-                    s ? this.roomApi.list({ status: s }) : this.roomApi.list()
-                )
-            )
-            .subscribe({
-                next: () => {
-                    // if (res.status === 200) {
-                    //     this.rooms.set(res.data);
-                    // }
-                    //this.isLoading.set(false);
-                },
-                // error: () => this.isLoading.set(false),
-            });
     }
 }
