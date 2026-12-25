@@ -15,6 +15,7 @@ import { TokenApi } from 'src/app/core/services/token/token-api';
 import { UserData } from 'src/app/core/services/user/user-data';
 import { SharedMaterialModule } from 'src/app/shared/shared-material-module';
 import { UiModule } from 'src/app/shared/ui/ui-module';
+import { Logo } from 'src/app/shared/components/logo/logo';
 
 interface LoginModel {
     username: string;
@@ -22,18 +23,19 @@ interface LoginModel {
 }
 
 @Component({
-    selector: 'app-login',
-    templateUrl: './login.html',
-    styleUrls: ['./login.scss'],
+    selector: 'app-login-page',
+    templateUrl: './login-page.html',
+    styleUrls: ['./login-page.scss'],
     imports: [
         FormField,
         FormRoot,
         SharedMaterialModule,
         UiModule,
         RouterLinkWithHref,
+        Logo,
     ],
 })
-export class Login implements OnInit {
+export class LoginPage implements OnInit {
     private settings = inject(UserSession);
     private tokenApi = inject(TokenApi);
     private userApi = inject(UserData);
