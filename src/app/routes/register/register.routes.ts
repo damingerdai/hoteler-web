@@ -1,9 +1,9 @@
 import { Routes } from '@angular/router';
-import { Register } from './register';
+import { RegisterPage } from './register-page';
 
 export const routes: Routes = [
     {
         path: '',
-        component: Register,
+        component: RegisterPage,
     },
 ];
