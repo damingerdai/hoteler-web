@@ -1,0 +1,144 @@
+<section class="login-page" aria-labelledby="login-title">
+    <div class="login-shell">
+        <aside class="brand-panel">
+            <div class="brand-decor" aria-hidden="true">
+                <span class="shape shape--circle"></span>
+                <span class="shape shape--pill"></span>
+            </div>
+
+            <div class="brand-content">
+                <span class="brand-mark">
+                    <app-logo class="brand-logo" />
+                </span>
+                <p class="brand-eyebrow">HOTELER</p>
+                <p class="brand-headline">让酒店管理<br />更从容、更高效</p>
+                <p class="brand-copy">
+                    从房态、客户到订单，一处掌握酒店运营的每个细节。
+                </p>
+
+                <ul class="brand-features">
+                    <li>
+                        <span class="feature-icon">
+                            <mat-icon>dashboard</mat-icon>
+                        </span>
+                        <span>实时房态与经营概览</span>
+                    </li>
+                    <li>
+                        <span class="feature-icon">
+                            <mat-icon>group</mat-icon>
+                        </span>
+                        <span>客户信息集中管理</span>
+                    </li>
+                    <li>
+                        <span class="feature-icon">
+                            <mat-icon>event_available</mat-icon>
+                        </span>
+                        <span>订单流程清晰可控</span>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <div class="form-panel">
+            <div class="form-inner">
+                <div class="mobile-brand">
+                    <span class="brand-mark">
+                        <app-logo class="brand-logo" />
+                    </span>
+                    <span class="mobile-brand-name">Hoteler</span>
+                </div>
+
+                <header class="form-header">
+                    <p class="form-eyebrow">欢迎回来</p>
+                    <h1 id="login-title">登录您的账号</h1>
+                    <p class="form-subtitle">
+                        使用 Hoteler 账号继续管理您的酒店
+                    </p>
+                </header>
+
+                <form [formRoot]="loginForm" class="login-form">
+                    <mat-form-field appearance="outline" class="field">
+                        <mat-label>用户名</mat-label>
+                        <input
+                            matInput
+                            autocomplete="username"
+                            placeholder="请输入用户名"
+                            [formField]="loginForm.username"
+                        />
+                        <mat-icon matPrefix>person_outline</mat-icon>
+                        @if (username.invalid() && username.touched()) {
+                        <mat-error
+                            >{{ username.errors()[0]?.message }}</mat-error
+                        >
+                        }
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="field">
+                        <mat-label>密码</mat-label>
+                        <input
+                            matInput
+                            autocomplete="current-password"
+                            [type]="hide() ? 'password' : 'text'"
+                            placeholder="请输入密码"
+                            [formField]="loginForm.password"
+                        />
+                        <mat-icon matPrefix>lock_open</mat-icon>
+                        <button
+                            type="button"
+                            matIconButton
+                            matSuffix
+                            (click)="toggleVisibilityIcon($event)"
+                            [attr.aria-label]="
+                                hide() ? '显示密码' : '隐藏密码'
+                            "
+                            [attr.aria-pressed]="!hide()"
+                        >
+                            <mat-icon
+                                >{{ hide() ? 'visibility_off' : 'visibility'
+                                }}</mat-icon
+                            >
+                        </button>
+                        @if (password.invalid() && password.touched()) {
+                        <mat-error
+                            >{{ password.errors()[0]?.message }}</mat-error
+                        >
+                        }
+                    </mat-form-field>
+
+                    @if (loginError()) {
+                    <div class="error-container" role="alert">
+                        <mat-icon>error_outline</mat-icon>
+                        <span>{{ loginError() }}</span>
+                    </div>
+                    }
+
+                    <button
+                        mat-flat-button
+                        color="primary"
+                        class="submit-button"
+                        type="submit"
+                        [disabled]="loginForm().invalid() || isLoading()"
+                        [attr.aria-busy]="isLoading()"
+                    >
+                        @if (!isLoading()) {
+                        <span>立即登录</span>
+                        } @else {
+                        <mat-spinner diameter="22"></mat-spinner>
+                        <span>正在登录…</span>
+                        } @if (!isLoading()) {
+                        <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+                        }
+                    </button>
+                </form>
+
+                <footer class="login-footer">
+                    <span>还没有账号？</span>
+                    <a mat-button routerLink="/register" class="register-link">
+                        立即注册
+                        <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+                    </a>
+                </footer>
+            </div>
+        </div>
+    </div>
+</section>
