@@ -22,7 +22,7 @@ import { UserData } from 'src/app/core/services/user/user-data';
 import { SharedMaterialModule } from 'src/app/shared/shared-material-module';
 import { UiModule } from 'src/app/shared/ui/ui-module';
 import { NgxDomConfettiModule } from 'ngx-dom-confetti';
-import { MatxPassToggleVisibilityModule } from 'src/app/shared/components/matx-pass-toggle-visibility/matx-pass-toggle-visibility-module';
+import { Logo } from 'src/app/shared/components/logo/logo';
 
 const identityPasswordValidator: ValidatorFn = (
     control: AbstractControl
@@ -38,19 +38,19 @@ const identityPasswordValidator: ValidatorFn = (
 };
 
 @Component({
-    selector: 'app-register',
-    templateUrl: './register.html',
-    styleUrls: ['./register.scss'],
+    selector: 'app-register-page',
+    templateUrl: './register-page.html',
+    styleUrls: ['./register-page.scss'],
     imports: [
         ReactiveFormsModule,
         SharedMaterialModule,
         NgxDomConfettiModule,
-        MatxPassToggleVisibilityModule,
         UiModule,
         RouterLinkWithHref,
+        Logo,
     ],
 })
-export class Register implements OnInit {
+export class RegisterPage implements OnInit {
     private fb = inject(FormBuilder);
     private toast = inject(HotToastService);
     private userApi = inject(UserData);
@@ -59,6 +59,8 @@ export class Register implements OnInit {
 
     @ViewChild('btn', { read: ElementRef })
     btn!: ElementRef<HTMLButtonElement>;
+
+    public hidePassword: boolean;
 
     public hideConfirmPassword: boolean;
 
@@ -88,12 +90,19 @@ export class Register implements OnInit {
             { validators: identityPasswordValidator }
         );
 
+        this.hidePassword = true;
         this.hideConfirmPassword = true;
         this.isLoading = false;
     }
 
     ngOnInit(): void {
         this.isLoading = false;
+    }
+
+    public toggleVisibilityPasswordIcon(event: MouseEvent) {
+        event.stopPropagation();
+        event.preventDefault();
+        this.hidePassword = !this.hidePassword;
     }
 
     public toggleVisibilityConfirmPasswordIcon(event: MouseEvent) {

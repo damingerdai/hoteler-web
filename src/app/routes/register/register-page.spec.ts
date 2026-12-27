@@ -14,7 +14,7 @@ import { ApiTestingModule } from 'src/app/core/testings';
 
 import { NgxDomConfettiModule } from 'ngx-dom-confetti';
 
-import { Register } from './register';
+import { Register } from './register-page';
 import { provideHotToastConfig } from '@ngxpert/hot-toast';
 
 describe('Register', () => {

@@ -1,0 +1,174 @@
+<section class="register-page" aria-labelledby="register-title">
+    <div class="register-shell">
+        <aside class="brand-panel">
+            <div class="brand-decor" aria-hidden="true">
+                <span class="shape shape--circle"></span>
+                <span class="shape shape--pill"></span>
+            </div>
+
+            <div class="brand-content">
+                <span class="brand-mark">
+                    <app-logo class="brand-logo" />
+                </span>
+                <p class="brand-eyebrow">JOIN HOTELER</p>
+                <p class="brand-headline">加入 Hoteler<br />开启高效管理</p>
+                <p class="brand-copy">
+                    创建您的账号，把房态、客户与订单收进同一个工作台。
+                </p>
+
+                <ul class="brand-features">
+                    <li>
+                        <span class="feature-icon">
+                            <mat-icon>rocket_launch</mat-icon>
+                        </span>
+                        <span>几分钟完成账号创建</span>
+                    </li>
+                    <li>
+                        <span class="feature-icon">
+                            <mat-icon>verified_user</mat-icon>
+                        </span>
+                        <span>安全可靠的账号体系</span>
+                    </li>
+                    <li>
+                        <span class="feature-icon">
+                            <mat-icon>devices</mat-icon>
+                        </span>
+                        <span>桌面与移动端一致体验</span>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <div class="form-panel">
+            <div class="form-inner">
+                <div class="mobile-brand">
+                    <span class="brand-mark">
+                        <app-logo class="brand-logo" />
+                    </span>
+                    <span class="mobile-brand-name">Hoteler</span>
+                </div>
+
+                <header class="form-header">
+                    <p class="form-eyebrow">创建账号</p>
+                    <h1 id="register-title">开始使用 Hoteler</h1>
+                    <p class="form-subtitle">填写以下信息，创建您的管理账号</p>
+                </header>
+
+                <form
+                    [formGroup]="form"
+                    (ngSubmit)="register()"
+                    class="register-form"
+                >
+                    <mat-form-field appearance="outline" class="field">
+                        <mat-label>用户名</mat-label>
+                        <input
+                            matInput
+                            autocomplete="username"
+                            placeholder="建议使用常用邮箱或手机号"
+                            formControlName="username"
+                            required
+                        />
+                        <mat-icon matPrefix>account_circle</mat-icon>
+                        @if (username.invalid && username.touched) {
+                        <mat-error>请输入有效的用户名</mat-error>
+                        }
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="field">
+                        <mat-label>设置密码</mat-label>
+                        <input
+                            matInput
+                            autocomplete="new-password"
+                            [type]="hidePassword ? 'password' : 'text'"
+                            placeholder="请输入密码"
+                            formControlName="password"
+                            required
+                        />
+                        <mat-icon matPrefix>lock_open</mat-icon>
+                        <button
+                            type="button"
+                            matIconButton
+                            matSuffix
+                            (click)="toggleVisibilityPasswordIcon($event)"
+                            [attr.aria-label]="
+                                hidePassword ? '显示密码' : '隐藏密码'
+                            "
+                            [attr.aria-pressed]="!hidePassword"
+                        >
+                            <mat-icon
+                                >{{ hidePassword ? 'visibility_off' :
+                                'visibility' }}</mat-icon
+                            >
+                        </button>
+                        @if (password.invalid && password.touched) {
+                        <mat-error>密码是必填项</mat-error>
+                        }
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="field">
+                        <mat-label>确认密码</mat-label>
+                        <input
+                            matInput
+                            autocomplete="new-password"
+                            [type]="hideConfirmPassword ? 'password' : 'text'"
+                            placeholder="请再次输入密码以确认"
+                            formControlName="confirmPassword"
+                            required
+                        />
+                        <mat-icon matPrefix>verified_user</mat-icon>
+                        <button
+                            type="button"
+                            matIconButton
+                            matSuffix
+                            (click)="toggleVisibilityConfirmPasswordIcon($event)"
+                            [attr.aria-label]="
+                                hideConfirmPassword ? '显示密码' : '隐藏密码'
+                            "
+                            [attr.aria-pressed]="!hideConfirmPassword"
+                        >
+                            <mat-icon
+                                >{{ hideConfirmPassword ? 'visibility_off' :
+                                'visibility' }}</mat-icon
+                            >
+                        </button>
+
+                        @if ( password.valid && confirmPassword.valid &&
+                        form.errors?.['identityPassword'] ) {
+                        <mat-error>两次输入的密码不一致</mat-error>
+                        } @else if ( confirmPassword.invalid &&
+                        confirmPassword.touched ) {
+                        <mat-error>请再次输入密码</mat-error>
+                        }
+                    </mat-form-field>
+
+                    <button
+                        #btn
+                        mat-flat-button
+                        color="primary"
+                        class="submit-button"
+                        type="submit"
+                        [disabled]="form.invalid || isLoading"
+                        [attr.aria-busy]="isLoading"
+                    >
+                        @if (!isLoading) {
+                        <span>立即注册</span>
+                        } @else {
+                        <mat-spinner diameter="22"></mat-spinner>
+                        <span>正在注册…</span>
+                        } @if (!isLoading) {
+                        <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+                        }
+                    </button>
+                </form>
+
+                <footer class="register-footer">
+                    <span>已经有账号了？</span>
+                    <a mat-button routerLink="/login" class="login-link">
+                        返回登录
+                        <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+                    </a>
+                </footer>
+            </div>
+        </div>
+    </div>
+</section>
