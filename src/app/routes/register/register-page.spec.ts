@@ -14,22 +14,22 @@ import { ApiTestingModule } from 'src/app/core/testings';
 
 import { NgxDomConfettiModule } from 'ngx-dom-confetti';
 
-import { Register } from './register-page';
+import { RegisterPage } from './register-page';
 import { provideHotToastConfig } from '@ngxpert/hot-toast';
 
 describe('Register', () => {
-    let component: Register;
-    let fixture: ComponentFixture<Register>;
+    let component: RegisterPage;
+    let fixture: ComponentFixture<RegisterPage>;
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            imports: [TestApp, Register],
+            imports: [TestApp, RegisterPage],
             providers: [provideHotToastConfig()],
         }).compileComponents();
     });
 
     beforeEach(() => {
-        fixture = TestBed.createComponent(Register);
+        fixture = TestBed.createComponent(RegisterPage);
         component = fixture.componentInstance;
         fixture.detectChanges();
     });
