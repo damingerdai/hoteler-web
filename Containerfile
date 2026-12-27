@@ -1,4 +1,4 @@
-FROM node:26.15.1 AS builder
+FROM docker.io/library/node:26.15.1 AS builder
 
 ENV SELF_SIGNED_CERT_IN_CHAIN=true
 ENV NODE_TLS_REJECT_UNAUTHORIZED=0
@@ -13,7 +13,7 @@ COPY . .
 RUN npm run build
 
 # docker run  -p 8081:80 -e BACKEND_URL='http://127.0.0.1:8443' hoteler-web -it
-FROM nginx:1.31.11-alpine3.24
+FROM docker.io/library/nginx:1.31.11-alpine3.24
 COPY _nginx/default.template /etc/nginx/conf.d/default.template
 WORKDIR /usr/share/nginx/html
 RUN rm -rf ./*
