@@ -23,61 +23,74 @@
     }
 }
 
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+
+    @include breakpoints.respond-above(md) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+.overview-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 20px !important;
+    background: var(--mat-sys-surface-container-low) !important;
+    border-color: var(--mat-sys-outline-variant) !important;
+
+    .overview-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        flex-shrink: 0;
+        background: var(--mat-sys-primary-container);
+        color: var(--mat-sys-on-primary-container);
+    }
+
+    strong {
+        display: block;
+        font-size: 1.5rem;
+        line-height: 1.2;
+        color: var(--mat-sys-on-surface);
+    }
+}
+
+.overview-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--mat-sys-on-surface-variant);
+}
+
 .stats-grid {
     display: grid;
-    gap: 8px;
-    grid-template-columns: 1fr; // 手机端单列
+    gap: 12px;
+    grid-template-columns: 1fr;
 
     @include breakpoints.respond-above(md) {
         gap: 24px;
-        grid-template-columns: repeat(2, 1fr); // 平板和桌面端双列
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 .chart-card {
-    border-radius: 24px !important; // M3 卡片标志性大圆角
-    background-color: var(--mat-sys-surface-container-low) !important;
+    border-radius: 24px !important;
+    background: var(--mat-sys-surface-container-low) !important;
     border-color: var(--mat-sys-outline-variant) !important;
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
-
-    &:hover {
-        // 悬停时轻微提升
-        transform: translateY(-4px);
-        box-shadow: var(--mat-sys-level2-shadow);
-        background-color: var(--mat-sys-surface-container) !important;
-    }
 
     mat-card-header {
-        display: flex;
-        flex-direction: row;
-        align-items: flex-start;
         padding: 12px 16px !important;
 
-        .mat-mdc-card-title {
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            color: var(--mat-sys-on-surface);
-            font-size: 1.1rem !important;
-            line-height: 1.4 !important;
-
-            @include breakpoints.respond-above(md) {
-                font-size: 1.25rem !important;
-            }
-        }
-
-        .mat-mdc-card-subtitle {
-            font-size: 0.85rem;
-            margin-top: 2px !important;
-        }
-
-        .secondary-text {
-            color: var(--mat-sys-on-surface-variant);
-        }
-
         mat-icon {
-            background-color: var(--mat-sys-primary-container);
+            background: var(--mat-sys-primary-container);
             color: var(--mat-sys-on-primary-container);
             padding: 8px;
             border-radius: 12px;
@@ -94,17 +107,231 @@
             min-height: 300px;
         }
 
-        // 让 ApexCharts 容器撑满
         div[apxchart] {
             width: 100%;
         }
     }
 }
 
-.chart-placeholder {
-    color: var(--mat-sys-outline);
-    font-style: italic;
+.room-group-section {
+    margin-top: 24px;
+}
+
+.section-header {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+
+    @include breakpoints.respond-above(md) {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+    }
+
+    .section-title {
+        margin: 0;
+        color: var(--mat-sys-on-surface);
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+
+    .section-subtitle {
+        margin: 4px 0 0;
+        color: var(--mat-sys-on-surface-variant);
+        font-size: 0.875rem;
+    }
+}
+
+.group-switcher {
+    display: flex;
+    flex-wrap: wrap;
     gap: 8px;
+
+    .group-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border: 1px solid var(--mat-sys-outline-variant);
+        border-radius: 999px;
+        background: var(--mat-sys-surface-container-low);
+        color: var(--mat-sys-on-surface-variant);
+        font: inherit;
+        font-size: 0.8125rem;
+        cursor: pointer;
+
+        &.active {
+            background: var(--mat-sys-primary);
+            border-color: var(--mat-sys-primary);
+            color: var(--mat-sys-on-primary);
+        }
+
+        .pill-count {
+            padding: 0 6px;
+            border-radius: 999px;
+            background: var(--mat-sys-surface-container-highest);
+            color: var(--mat-sys-on-surface-variant);
+            font-size: 0.7rem;
+        }
+    }
+}
+
+.group-panel {
+    border-radius: 24px !important;
+    background: var(--mat-sys-surface-container-low) !important;
+    border-color: var(--mat-sys-outline-variant) !important;
+    overflow: hidden;
+
+    .group-panel-header {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px;
+
+        @include breakpoints.respond-above(md) {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+        }
+    }
+
+    .group-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .group-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: var(--mat-sys-primary-container);
+            color: var(--mat-sys-on-primary-container);
+        }
+
+        h3 {
+            margin: 0;
+            color: var(--mat-sys-on-surface);
+            font-size: 1.1rem;
+        }
+
+        p {
+            margin: 2px 0 0;
+            color: var(--mat-sys-on-surface-variant);
+            font-size: 0.8125rem;
+        }
+    }
+
+    .group-stats {
+        display: flex;
+        gap: 8px;
+
+        .stat-chip {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 12px;
+            background: var(--mat-sys-surface-container);
+
+            span {
+                font-size: 0.75rem;
+                color: var(--mat-sys-on-surface-variant);
+            }
+
+            strong {
+                font-size: 1.125rem;
+                color: var(--mat-sys-on-surface);
+            }
+        }
+
+        .stat-vacant strong {
+            color: var(--mat-sys-primary);
+        }
+
+        .stat-occupied strong {
+            color: var(--mat-sys-secondary);
+        }
+    }
+
+    .room-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 10px;
+        padding: 0 20px 12px;
+    }
+
+    .room-tile {
+        --status-color: var(--mat-sys-outline);
+
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px;
+        border: 1px solid var(--mat-sys-outline-variant);
+        border-left: 3px solid var(--status-color);
+        border-radius: 14px;
+        background: var(--mat-sys-surface-container-lowest);
+
+        .room-tile-top,
+        .room-tile-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .room-name {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--mat-sys-on-surface);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background: var(--status-color);
+        }
+
+        .room-price {
+            font-size: 0.8125rem;
+            color: var(--mat-sys-on-surface-variant);
+        }
+
+        .room-status {
+            padding: 1px 8px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            background: var(--mat-sys-surface-container-high);
+            color: var(--mat-sys-on-surface-variant);
+        }
+    }
+
+    .room-tile.status-vacant {
+        --status-color: var(--mat-sys-primary);
+    }
+
+    .room-tile.status-occupied {
+        --status-color: var(--mat-sys-secondary);
+    }
+
+    .room-paginator {
+        background: transparent;
+        border-top: 1px solid var(--mat-sys-outline-variant);
+    }
+
+    .room-group-empty {
+        padding: 24px;
+        text-align: center;
+        color: var(--mat-sys-on-surface-variant);
+    }
 }
