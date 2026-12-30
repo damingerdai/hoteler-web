@@ -7,6 +7,45 @@
             <app-loading-shade />
         </div>
         } @else {
+        <div class="overview-grid">
+            <mat-card appearance="outlined" class="overview-card">
+                <div class="overview-icon icon-total">
+                    <mat-icon>meeting_room</mat-icon>
+                </div>
+                <div class="overview-info">
+                    <span class="overview-label">房间总数</span>
+                    <strong>{{ overallSummary().totalRooms }}</strong>
+                </div>
+            </mat-card>
+            <mat-card appearance="outlined" class="overview-card">
+                <div class="overview-icon icon-vacant">
+                    <mat-icon>check_circle</mat-icon>
+                </div>
+                <div class="overview-info">
+                    <span class="overview-label">空闲房间</span>
+                    <strong>{{ overallSummary().vacantRooms }}</strong>
+                </div>
+            </mat-card>
+            <mat-card appearance="outlined" class="overview-card">
+                <div class="overview-icon icon-occupied">
+                    <mat-icon>block</mat-icon>
+                </div>
+                <div class="overview-info">
+                    <span class="overview-label">占用房间</span>
+                    <strong>{{ overallSummary().occupiedRooms }}</strong>
+                </div>
+            </mat-card>
+            <mat-card appearance="outlined" class="overview-card">
+                <div class="overview-icon icon-group">
+                    <mat-icon>layers</mat-icon>
+                </div>
+                <div class="overview-info">
+                    <span class="overview-label">房间分组</span>
+                    <strong>{{ overallSummary().groupCount }}</strong>
+                </div>
+            </mat-card>
+        </div>
+
         <div class="stats-grid">
             @if (roomStatusDonutChart().show) {
             <mat-card appearance="outlined" class="chart-card">
@@ -52,6 +91,114 @@
             </mat-card>
             }
         </div>
-        }
+
+        @if (roomGroupDashboards().length > 0) {
+        <section class="room-group-section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">房间分组</h2>
+                    <p class="section-subtitle">切换分组查看房间状态与价格</p>
+                </div>
+                <div
+                    class="group-switcher"
+                    role="tablist"
+                    aria-label="房间分组"
+                >
+                    @for (item of roomGroupDashboards(); track item.group.id) {
+                    <button
+                        type="button"
+                        role="tab"
+                        class="group-pill"
+                        [class.active]="
+                            selectedRoomGroup()?.group?.id === item.group.id
+                        "
+                        [attr.aria-selected]="
+                            selectedRoomGroup()?.group?.id === item.group.id
+                        "
+                        (click)="selectGroup(item.group.id)"
+                    >
+                        <span>{{ item.group.name }}</span>
+                        <span class="pill-count">{{ item.summary.total }}</span>
+                    </button>
+                    }
+                </div>
+            </div>
+
+            @if (selectedRoomGroup(); as groupItem) {
+            <mat-card appearance="outlined" class="group-panel">
+                <div class="group-panel-header">
+                    <div class="group-title">
+                        <div class="group-icon">
+                            <mat-icon>layers</mat-icon>
+                        </div>
+                        <div>
+                            <h3>{{ groupItem.group.name }}</h3>
+                            <p>
+                                {{ roomGroupTypeText(groupItem.group.type) }} ·
+                                编号 {{ groupItem.group.code }}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="group-stats">
+                        <div class="stat-chip stat-total">
+                            <span>总数</span>
+                            <strong>{{ groupItem.summary.total }}</strong>
+                        </div>
+                        <div class="stat-chip stat-vacant">
+                            <span>空闲</span>
+                            <strong
+                                >{{ countRoomsByStatus(groupItem.rooms, 1)
+                                }}</strong
+                            >
+                        </div>
+                        <div class="stat-chip stat-occupied">
+                            <span>占用</span>
+                            <strong
+                                >{{ countRoomsByStatus(groupItem.rooms, 2)
+                                }}</strong
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                @if (groupItem.rooms.length > 0) {
+                <div class="room-grid">
+                    @for (room of paginatedRooms(); track room.id) {
+                    <div
+                        class="room-tile"
+                        [class]="
+                            'room-tile ' + roomStatusClass(room.status)
+                        "
+                    >
+                        <div class="room-tile-top">
+                            <span class="room-name">{{ room.roomname }}</span>
+                            <span class="status-dot"></span>
+                        </div>
+                        <div class="room-tile-bottom">
+                            <span class="room-price">¥{{ room.price }}</span>
+                            <span class="room-status"
+                                >{{ roomStatusText(room.status) }}</span
+                            >
+                        </div>
+                    </div>
+                    }
+                </div>
+                <mat-paginator
+                    class="room-paginator"
+                    [length]="groupItem.rooms.length"
+                    [pageIndex]="roomPageIndex()"
+                    [pageSize]="roomPageSize()"
+                    [pageSizeOptions]="[12, 24, 48]"
+                    showFirstLastButtons
+                    aria-label="房间分页"
+                    (page)="onRoomPageEvent($event)"
+                />
+                } @else {
+                <div class="room-group-empty">该分组暂无房间</div>
+                }
+            </mat-card>
+            }
+        </section>
+        } }
     </main>
 </div>
