@@ -54,41 +54,39 @@
                 </mat-button-toggle-group>
             </div>
 
-            @if (isLoading()) {
-            <div class="loading-state">
-                <mat-icon>meeting_room</mat-icon>
-                <span>正在加载房间信息...</span>
-            </div>
-            } @else if (rooms().length === 0) {
-            <app-empty-state
-                icon="bed"
-                title="暂无房间数据"
-                description="当前酒店还没有录入房间信息，您可以立即创建一个新房间。"
-            >
-                <button action mat-flat-button (click)="createRoom()">
-                    <mat-icon>add</mat-icon>
-                    创建首个房间
-                </button>
-            </app-empty-state>
-            } @else if (layout() === 'table') {
+            <!-- Keep the animation container mounted while page data reloads. -->
+            @for (viewLayout of [layout()]; track viewLayout) {
             <div animate.enter="layout-view-enter">
+                @if (rooms().length === 0) {
+                <app-empty-state
+                    icon="bed"
+                    title="暂无房间数据"
+                    description="当前酒店还没有录入房间信息，您可以立即创建一个新房间。"
+                >
+                    <button action mat-flat-button (click)="createRoom()">
+                        <mat-icon>add</mat-icon>
+                        创建首个房间
+                    </button>
+                </app-empty-state>
+                } @else if (viewLayout === 'table') {
                 <app-room-table
                     [rooms]="rooms()"
                     (checkIn)="addOrderalog($event)"
                     (updateRoom)="updateRoom($event)"
                     (deleteRoom)="deleteRoom($event)"
                 />
-            </div>
-            } @else {
-            <div class="room-grid" animate.enter="layout-view-enter">
-                @for (room of rooms(); track room.id; let i = $index) {
-                <app-room-card
-                    [room]="room"
-                    [imageIndex]="i"
-                    (checkIn)="addOrderalog($event)"
-                    (update)="updateRoom($event)"
-                    (delete)="deleteRoom($event)"
-                />
+                } @else {
+                <div class="room-grid">
+                    @for (room of rooms(); track room.id; let i = $index) {
+                    <app-room-card
+                        [room]="room"
+                        [imageIndex]="i"
+                        (checkIn)="addOrderalog($event)"
+                        (update)="updateRoom($event)"
+                        (delete)="deleteRoom($event)"
+                    />
+                    }
+                </div>
                 }
             </div>
             }
@@ -96,7 +94,7 @@
                 [length]="total()"
                 [pageIndex]="page() -1"
                 [pageSize]="pageSize()"
-                [pageSizeOptions]="[10, 20, 50]"
+                [pageSizeOptions]="[5, 10, 20, 50]"
                 showFirstLastButtons
                 aria-label="房间分组分页"
                 (page)="pageChanged($event)"
